@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function Player({ initialName, symbol, isActive }) {
+function Player({ initialName, symbol, isActive, onChangeName }) {
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(initialName);
   //updating state based on the previous value of state.
@@ -20,6 +20,9 @@ function Player({ initialName, symbol, isActive }) {
      */
 
     setIsEditing((editing) => !editing);
+    if (isEditing) {
+      onChangeName(symbol, name);
+    }
   };
   const handleChange = (event) => {
     setName(event.target.value);
